@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - 7-dars: If-else Shart Operatorlari</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* PDP Junior Ranglari */
+        .text-pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .text-pdp-dark { color: #0F172A; }
+        .bg-pdp-dark { background-color: #0F172A; }
+        .border-pdp-cyan { border-color: #00D1D1; }
+
+        /* Slayder oynasi */
+        .slider-window {
+            width: 100%;
+            height: calc(100vh - 80px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slides-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Custom Styles */
+        .code-font { font-family: 'Fira Code', monospace; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 209, 209, 0.2);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Indentation Visualizer */
+        .indent-line {
+            border-left: 2px dashed #4ade80;
+            margin-left: 4px;
+            padding-left: 10px;
+        }
+
+        /* Tooltip */
+        .tooltip { position: relative; display: inline-block; }
+        .tooltip .tooltiptext {
+            visibility: hidden; width: 80px; background-color: #333; color: #fff;
+            text-align: center; border-radius: 4px; padding: 4px; font-size: 12px;
+            position: absolute; z-index: 1; bottom: 120%; left: 50%; margin-left: -40px;
+            opacity: 0; transition: opacity 0.3s; pointer-events: none;
+        }
+        .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+        /* Step Card for Gmail */
+        .step-card:hover { transform: translateY(-2px); border-color: #00D1D1; }
+
+        /* Animation Utilities */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+
+    <!-- Header -->
+    <header class="h-[80px] w-full flex items-center justify-between px-6 md:px-12 border-b border-gray-100 bg-white z-50 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="relative w-12 h-12 flex items-center justify-center bg-pdp-cyan rounded-full">
+                <div class="w-8 h-4 bg-pdp-dark rounded-full flex items-center justify-center gap-1">
+                    <span class="text-pdp-cyan font-bold text-[10px]">&gt;</span>
+                    <span class="w-2 h-[2px] bg-pdp-cyan rounded-full"></span>
+                </div>
+            </div>
+            <div class="flex flex-col leading-none">
+                <span class="text-2xl font-extrabold text-pdp-dark tracking-tight">PDP</span>
+                <span class="text-xl font-bold text-pdp-cyan tracking-tight">Junior</span>
+            </div>
+        </div>
+
+        <div class="flex gap-4 items-center">
+            <button onclick="prevSlide()" class="w-10 h-10 rounded-full border-2 border-gray-200 text-gray-400 hover:border-pdp-cyan hover:text-pdp-cyan flex items-center justify-center transition-colors">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span id="slide-counter" class="flex items-center text-gray-500 font-semibold w-20 justify-center">1 / 23</span>
+            <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-pdp-cyan text-white shadow-lg hover:bg-opacity-90 flex items-center justify-center transition-transform active:scale-95">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Slider -->
+    <main class="slider-window">
+        <div class="slides-wrapper" id="slidesWrapper">
+
+            <!-- 1. Intro -->
+            <div class="slide bg-white">
+                <span class="px-4 py-1 bg-blue-50 text-pdp-cyan rounded-full text-sm font-bold mb-6 border border-blue-100">7-Dars</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-pdp-dark mb-6">If-else <br>shart operatorlari</h1>
+                <p class="text-xl text-gray-500 mb-10">(Qaror qabul qilish)</p>
+                <div class="w-48 h-48 bg-pdp-cyan rounded-full flex items-center justify-center bg-opacity-10 animate-pulse">
+                    <i class="fas fa-code-branch text-8xl text-pdp-dark"></i>
+                </div>
+            </div>
+
+            <!-- 2. Qaror qabul qilish (Visual Upgrade) -->
+            <div class="slide bg-gray-50">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-8">Qaror qabul qilish</h2>
+
+                <div class="relative w-full max-w-4xl h-96 flex justify-center items-end">
+                    <!-- Road Visual -->
+                    <div class="absolute bottom-0 w-20 h-64 bg-gray-700 rounded-t-lg"></div>
+                    <!-- Fork -->
+                    <div class="absolute bottom-64 w-64 h-20 border-b-8 border-gray-700 rounded-full" style="transform: rotate(180deg);"></div>
+
+                    <!-- Left Choice -->
+                    <div class="absolute top-10 left-10 md:left-32 animate-float">
+                        <div class="bg-red-500 text-white p-4 rounded-xl shadow-lg text-center w-40">
+                            <i class="fas fa-gamepad text-3xl mb-2"></i>
+                            <p class="font-bold">O'yin o'ynash</p>
+                        </div>
+                        <i class="fas fa-arrow-up text-4xl text-gray-400 absolute -bottom-16 left-1/2 -translate-x-1/2 -rotate-45"></i>
+                    </div>
+
+                    <!-- Person -->
+                    <div class="absolute bottom-10 z-10 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-pdp-cyan rounded-full flex items-center justify-center border-4 border-white shadow-xl">
+                            <i class="fas fa-user text-3xl text-white"></i>
+                        </div>
+                        <div class="bg-white px-4 py-2 rounded-full mt-4 shadow-md font-bold text-pdp-dark border border-gray-200">
+                            Qay tomonga?
+                        </div>
+                    </div>
+
+                    <!-- Right Choice -->
+                    <div class="absolute top-10 right-10 md:right-32 animate-float" style="animation-delay: 1.5s;">
+                        <div class="bg-green-500 text-white p-4 rounded-xl shadow-lg text-center w-40">
+                            <i class="fas fa-laptop-code text-3xl mb-2"></i>
+                            <p class="font-bold">Kod yozish</p>
+                        </div>
+                        <i class="fas fa-arrow-up text-4xl text-gray-400 absolute -bottom-16 left-1/2 -translate-x-1/2 rotate-45"></i>
+                    </div>
+                </div>
+                <p class="mt-8 text-xl text-gray-600 font-semibold">Hayotda doim tanlov qarshisida turamiz.</p>
+            </div>
+
+            <!-- 3. Hayotiy Misol: Merged (Snow & Sun) -->
+            <div class="slide bg-white">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-6">Hayotiy Misol: Ob-havo</h2>
+
+                <div class="flex flex-col md:flex-row w-full h-[500px] shadow-2xl rounded-2xl overflow-hidden border border-gray-200">
+
+                    <!-- Left: Winter -->
+                    <div class="flex-1 bg-[#1e293b] text-white flex flex-col items-center justify-center p-8 relative group hover:flex-[1.5] transition-all duration-500">
+                        <div class="absolute inset-0 bg-blue-500 opacity-10"></div>
+                        <i class="fas fa-snowflake text-6xl text-blue-300 mb-6 animate-pulse"></i>
+                        <h3 class="text-2xl font-bold mb-4">Agar qor yog'sa...</h3>
+                        <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 w-full max-w-xs text-center transform translate-y-4 group-hover:translate-y-0 transition">
+                            <i class="fas fa-mitten text-3xl mb-2 text-yellow-300"></i>
+                            <p class="font-mono text-sm">Action: Qalin kiyinamiz</p>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="h-2 md:h-full w-full md:w-2 bg-white z-10"></div>
+
+                    <!-- Right: Summer -->
+                    <div class="flex-1 bg-[#fff7ed] text-orange-800 flex flex-col items-center justify-center p-8 relative group hover:flex-[1.5] transition-all duration-500">
+                        <i class="fas fa-sun text-6xl text-orange-500 mb-6 animate-spin-slow" style="animation-duration: 10s;"></i>
+                        <h3 class="text-2xl font-bold mb-4">Aks holda (Issiq bo'lsa)...</h3>
+                        <div class="bg-white p-4 rounded-xl border border-orange-200 shadow-lg w-full max-w-xs text-center transform translate-y-4 group-hover:translate-y-0 transition">
+                            <i class="fas fa-glass-water text-3xl mb-2 text-blue-400"></i>
+                            <p class="font-mono text-sm">Action: Suv ichamiz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. YANGI SLAYD: Dasturlashda Qaror (O'ZGARTIRILGAN - IXCHAM) -->
+            <div class="slide bg-pdp-dark text-white">
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-center text-pdp-cyan">Dasturlashda ham shunday!</h2>
+
+                <div class="flex flex-col items-center gap-6 max-w-4xl w-full">
+                    <p class="text-xl md:text-2xl text-center text-gray-300 leading-relaxed px-4">
+                        Biz hayotda qanday qaror qabul qilsak, kompyuter ham <span class="text-white font-bold bg-white/10 px-2 py-1 rounded">IF - ELSE</span> yordamida ishlaydi.
+                    </p>
+
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-6 bg-white/5 p-8 rounded-2xl border border-white/10 shadow-2xl backdrop-blur-sm w-full">
+                        <div class="text-center group">
+                            <div class="w-20 h-20 bg-yellow-500/20 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition border border-yellow-500/50 mx-auto">
+                                <i class="fas fa-brain text-4xl text-yellow-400"></i>
+                            </div>
+                            <p class="text-base font-bold text-gray-300">Inson Fikri</p>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="text-xs text-gray-500 font-mono">tarjima</span>
+                            <i class="fas fa-arrow-right text-3xl text-pdp-cyan animate-pulse hidden md:block"></i>
+                            <i class="fas fa-arrow-down text-3xl text-pdp-cyan animate-pulse md:hidden"></i>
+                        </div>
+
+                        <div class="text-center group">
+                            <div class="w-20 h-20 bg-pdp-cyan/20 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition border border-pdp-cyan/50 mx-auto">
+                                <i class="fas fa-laptop-code text-4xl text-pdp-cyan"></i>
+                            </div>
+                            <p class="text-base font-bold text-gray-300">Kompyuter Kodi</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full text-center">
+                        <code class="inline-block text-lg md:text-xl font-mono bg-black/40 px-6 py-3 rounded-lg text-green-400 border border-green-500/30 shadow-lg">
+                            <span class="text-purple-400">if</span> (shart) { ... } <span class="text-purple-400">else</span> { ... }
+                        </code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. IF operatori -->
+            <div class="slide bg-white">
+                <div class="flex items-center gap-4 mb-6">
+                    <h2 class="text-8xl font-black text-pdp-cyan">if</h2>
+                    <span class="text-4xl text-gray-400 font-bold">(agarda)</span>
+                </div>
+                <p class="text-xl text-gray-600 mb-8 max-w-2xl">
+                    <span class="font-mono bg-gray-100 p-1 rounded text-red-500 font-bold">if</span> kalit so'zi orqali shartni tekshiramiz.
+                </p>
+                <div class="bg-[#1e1e1e] p-6 rounded-xl shadow-lg w-full max-w-2xl text-left code-font text-white border-l-4 border-pdp-cyan">
+                    <p class="text-gray-400"># Sintaksis</p>
+                    <p><span class="text-pdp-cyan">if</span> <span class="text-yellow-300">shart</span>:</p>
+                    <p class="indent-line text-green-400"># Shart bajarilsa ishlaydigan kod</p>
+                </div>
+            </div>
+
+            <!-- 6. Kod namunasi 1 (Fixed Colors) -->
+            <div class="slide bg-gray-50">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-6">Input bilan ishlash</h2>
+                <div class="flex flex-col md:flex-row gap-8 w-full max-w-5xl items-center">
+                    <div class="bg-[#1e1e1e] p-6 rounded-xl shadow-lg w-full text-left code-font relative group">
+                        <div class="absolute top-4 right-4 tooltip">
+                            <button onclick="copyCode('code1')" class="text-gray-400 hover:text-white transition">
+                                <i class="far fa-copy"></i>
+                            </button>
+                            <span class="tooltiptext" id="tooltip-code1">Nusxalash</span>
+                        </div>
+                        <div id="code1" class="text-sm md:text-base text-white">
+                            <div>a = <span class="text-yellow-300">int</span>(<span class="text-purple-400">input</span>(<span class="text-green-300">"Son kiriting: "</span>))</div>
+                            <br>
+                            <div><span class="text-pdp-cyan">if</span> a <= <span class="text-orange-400">10</span>:</div>
+                            <div class="pl-8"><span class="text-yellow-300">print</span>(<span class="text-green-300">f"</span><span class="text-white">{a}</span><span class="text-green-300"> soni 10 dan kichik"</span>)</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl w-full border border-gray-200 text-left h-full flex flex-col justify-center">
+                        <h3 class="font-bold text-gray-500 mb-2 text-sm uppercase">Natija (Konsol):</h3>
+                        <div class="bg-black text-white p-4 rounded font-mono text-sm">
+                            Son kiriting: 7<br>
+                            <span class="text-green-400">7 soni 10 dan kichik</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Indentatsiya (Probel) Qoidasi -->
+            <div class="slide bg-red-50">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-4">Muhim Qoida!</h2>
+                <p class="text-lg text-gray-700 mb-6"><code>if</code> dan keyingi qator <b>4 ta probel</b> (tab) tashlab yozilishi shart.</p>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-red-200 w-full max-w-3xl text-left font-mono text-lg relative">
+                    <div class="text-gray-400 absolute right-4 top-4"><i class="fas fa-exclamation-triangle text-red-500"></i></div>
+                    <div>if a <= 10:</div>
+                    <div class="flex items-center">
+                        <div class="w-16 h-8 bg-red-100 border border-red-300 flex items-center justify-center text-xs text-red-600 mr-2 rounded">
+                            TAB ->
+                        </div>
+                        <span>print("Kod if ning ichida")</span>
+                    </div>
+                </div>
+                <p class="mt-4 text-sm text-gray-500">Aks holda <code>IndentationError</code> xatosi chiqadi.</p>
+            </div>
+
+            <!-- 8. ELSE Operatori -->
+            <div class="slide bg-white">
+                <div class="flex items-center gap-4 mb-6">
+                    <h2 class="text-6xl font-black text-pdp-dark">else</h2>
+                    <span class="text-3xl text-gray-400 font-bold">(aks holda)</span>
+                </div>
+                <p class="text-xl text-gray-600 mb-8 max-w-2xl">
+                    Agar <code>if</code> sharti bajarilmasa (False bo'lsa), avtomatik ravishda <code>else</code> ishlaydi.
+                </p>
+                <div class="flex flex-col gap-4 w-full max-w-2xl mx-auto">
+                    <div class="bg-green-100 p-4 rounded-lg border border-green-300 text-green-800 font-bold">
+                        IF (True) -> Bajariladi
+                    </div>
+                    <div class="text-gray-400"><i class="fas fa-arrow-down"></i> False bo'lsa</div>
+                    <div class="bg-red-100 p-4 rounded-lg border border-red-300 text-red-800 font-bold">
+                        ELSE -> Bajariladi
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. Taqqoslash Dasturi (If-Else) -->
+            <div class="slide bg-gray-50">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-6">2 ta sonni taqqoslash</h2>
+                <div class="bg-[#1e1e1e] p-6 rounded-xl shadow-lg w-full max-w-4xl text-left code-font relative">
+                    <div class="absolute top-4 right-4 tooltip">
+                        <button onclick="copyCode('code2')" class="text-gray-400 hover:text-white transition">
+                            <i class="far fa-copy"></i>
+                        </button>
+                        <span class="tooltiptext" id="tooltip-code2">Nusxalash</span>
+                    </div>
+                    <div id="code2" class="text-sm md:text-base text-gray-300">
+                        <div>a = <span class="text-yellow-300">int</span>(<span class="text-purple-400">input</span>(<span class="text-green-300">"1-son: "</span>))</div>
+                        <div>b = <span class="text-yellow-300">int</span>(<span class="text-purple-400">input</span>(<span class="text-green-300">"2-son: "</span>))</div>
+                        <br>
+                        <div><span class="text-pdp-cyan">if</span> a > b:</div>
+                        <div class="pl-8"><span class="text-yellow-300">print</span>(f"{a} katta {b} dan")</div>
+                        <div><span class="text-pdp-cyan">else</span>:</div>
+                        <div class="pl-8"><span class="text-yellow-300">print</span>(f"{b} katta {a} dan")</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. YANGI MISOL: Parol Tekshirish -->
+            <div class="slide bg-indigo-50">
+                <h2 class="text-3xl font-bold text-indigo-900 mb-6">Misol: Parolni Tekshirish</h2>
+                <p class="text-gray-600 mb-6">Tizimga kirish uchun parol to'g'ri bo'lishi kerak.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl items-center">
+                    <div class="bg-[#1e1e1e] p-6 rounded-xl shadow-lg text-left code-font">
+                        <div class="text-green-400"># Sirli parol</div>
+                        <div class="text-white">parol = <span class="text-green-300">"7777"</span></div>
+                        <br>
+                        <div class="text-white">user_input = <span class="text-yellow-300">input</span>(<span class="text-green-300">"Parol: "</span>)</div>
+                        <br>
+                        <div class="text-white"><span class="text-pdp-cyan">if</span> user_input == parol:</div>
+                        <div class="pl-8 text-white"><span class="text-yellow-300">print</span>(<span class="text-green-300">"Xush kelibsiz!"</span>)</div>
+                        <div class="text-white"><span class="text-pdp-cyan">else</span>:</div>
+                        <div class="pl-8 text-white"><span class="text-yellow-300">print</span>(<span class="text-red-300">"Xato parol!"</span>)</div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow border-l-4 border-green-500">
+                            <h4 class="font-bold">Agar "7777" kiritilsa:</h4>
+                            <p class="text-green-600 font-mono">Xush kelibsiz!</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow border-l-4 border-red-500">
+                            <h4 class="font-bold">Agar "1234" kiritilsa:</h4>
+                            <p class="text-red-600 font-mono">Xato parol!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. Mustaqil Ish (O'ZGARTIRILDI: + Qo'shimcha misol) -->
+            <div class="slide bg-yellow-50">
+                <div class="bg-white p-8 rounded-3xl shadow-lg border-2 border-yellow-400 max-w-3xl w-full">
+                    <div class="flex items-center justify-center w-16 h-16 bg-yellow-100 rounded-full mb-4 mx-auto text-yellow-600 text-2xl">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-pdp-dark mb-6">Mustaqil ish 1</h2>
+                    <ul class="text-left space-y-4 text-lg text-gray-700 list-disc pl-6 bg-yellow-50 p-6 rounded-xl">
+                        <li>Inputdan olingan sonni o'zgaruvchiga yuklang.</li>
+                        <li>Uni <b>Musbat (+)</b> yoki <b>Manfiy (-)</b> ekanligini tekshiruvchi dastur tuzing.</li>
+                        <li class="font-bold text-pdp-dark mt-2 bg-white p-2 rounded border border-yellow-300">
+                            Qo'shimcha: Boshqa o'zgaruvchi ochib, u <b>100 dan katta</b> ekanligini tekshiring.
+                        </li>
+                        <li class="text-sm text-gray-500 italic">Eslatma: Agar son > 0 bo'lsa musbat, aks holda manfiy.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 12. Juft va Toq sonlar -->
+            <div class="slide bg-white">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-6">Juft va Toq sonlar</h2>
+                <p class="text-xl text-gray-600 mb-8">Qoldiqni aniqlash uchun <code>%</code> operatoridan foydalanamiz.</p>
+
+                <div class="grid grid-cols-2 gap-8 max-w-4xl w-full">
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                        <h3 class="font-bold text-blue-700 text-2xl mb-2">% 2 == 0</h3>
+                        <p class="text-gray-600">Juft son (Qoldiq 0)</p>
+                        <div class="mt-4 flex gap-2 justify-center">
+                            <span class="bg-blue-200 px-3 py-1 rounded">2</span>
+                            <span class="bg-blue-200 px-3 py-1 rounded">4</span>
+                            <span class="bg-blue-200 px-3 py-1 rounded">100</span>
+                        </div>
+                    </div>
+                    <div class="bg-purple-50 p-6 rounded-xl border border-purple-200">
+                        <h3 class="font-bold text-purple-700 text-2xl mb-2">% 2 != 0</h3>
+                        <p class="text-gray-600">Toq son (Qoldiq 1)</p>
+                        <div class="mt-4 flex gap-2 justify-center">
+                            <span class="bg-purple-200 px-3 py-1 rounded">1</span>
+                            <span class="bg-purple-200 px-3 py-1 rounded">3</span>
+                            <span class="bg-purple-200 px-3 py-1 rounded">99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 13. Juft/Toq KOD -->
+            <div class="slide bg-gray-50">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-6">Kodda qanday yoziladi?</h2>
+                <div class="bg-[#1e1e1e] p-6 rounded-xl shadow-lg w-full max-w-4xl text-left code-font relative">
+                    <div class="absolute top-4 right-4 tooltip">
+                        <button onclick="copyCode('code3')" class="text-gray-400 hover:text-white transition">
+                            <i class="far fa-copy"></i>
+                        </button>
+                        <span class="tooltiptext" id="tooltip-code3">Nusxalash</span>
+                    </div>
+                    <div id="code3" class="text-sm md:text-base text-gray-300">
+                        <div>num = <span class="text-yellow-300">int</span>(<span class="text-purple-400">input</span>(<span class="text-green-300">"Son kiriting: "</span>))</div>
+                        <br>
+                        <div><span class="text-gray-500"># Qoldig'i 0 ga tengmi?</span></div>
+                        <div><span class="text-pdp-cyan">if</span> num % 2 == 0:</div>
+                        <div class="pl-8"><span class="text-yellow-300">print</span>("Juft son")</div>
+                        <div><span class="text-pdp-cyan">else</span>:</div>
+                        <div class="pl-8"><span class="text-yellow-300">print</span>("Toq son")</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14. YANGI AMALIYOT: Svetofor -->
+            <div class="slide bg-white">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-6">Amaliyot: Svetofor</h2>
+                <div class="flex items-center gap-10">
+                    <div class="bg-gray-800 p-4 rounded-3xl flex flex-col gap-4 shadow-xl border-4 border-gray-600">
+                        <div class="w-16 h-16 rounded-full bg-red-500 shadow-[0_0_20px_rgba(239,68,68,0.6)]"></div>
+                        <div class="w-16 h-16 rounded-full bg-yellow-500 opacity-30"></div>
+                        <div class="w-16 h-16 rounded-full bg-green-500 opacity-30"></div>
+                    </div>
+                    <div class="bg-[#1e1e1e] p-6 rounded-xl shadow-lg text-left code-font text-sm">
+                        <div class="text-white">rang = <span class="text-green-300">"qizil"</span></div>
+                        <br>
+                        <div class="text-white"><span class="text-pdp-cyan">if</span> rang == <span class="text-green-300">"qizil"</span>:</div>
+                        <div class="pl-8 text-white"><span class="text-yellow-300">print</span>(<span class="text-red-300">"To'xtang!"</span>)</div>
+                        <div class="text-white"><span class="text-pdp-cyan">if</span> rang == <span class="text-green-300">"sariq"</span>:</div>
+                        <div class="pl-8 text-white"><span class="text-yellow-300">print</span>(<span class="text-yellow-300">"Tayyorlaning"</span>)</div>
+                        <div class="text-white"><span class="text-pdp-cyan">if</span> rang == <span class="text-green-300">"yashil"</span>:</div>
+                        <div class="pl-8 text-white"><span class="text-yellow-300">print</span>(<span class="text-green-300">"Harakatlaning"</span>)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15. Mustaqil Ish 2 (Grade) -->
+            <div class="slide bg-yellow-50">
+                <div class="bg-white p-8 rounded-3xl shadow-lg border-2 border-yellow-400 max-w-3xl w-full">
+                    <div class="flex items-center justify-center w-16 h-16 bg-yellow-100 rounded-full mb-4 mx-auto text-yellow-600 text-2xl">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-pdp-dark mb-6">Mustaqil ish 2</h2>
+                    <div class="bg-gray-100 p-4 rounded-xl mb-4 text-left">
+                        <p class="font-bold text-gray-700">Imtihon Balli:</p>
+                        <p class="text-sm text-gray-600">O'tish bali: 60 ball</p>
+                    </div>
+                    <ul class="text-left space-y-4 text-lg text-gray-700 list-disc pl-6 bg-yellow-50 p-6 rounded-xl">
+                        <li><code>grade</code> o'zgaruvchisiga input orqali qiymat oling.</li>
+                        <li>Agar ball <b>60 dan past</b> bo'lsa, "Imtihondan yiqildingiz" deb chiqarsin.</li>
+                        <li>Aks holda "O'tdingiz" deb chiqarsin.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 16. Mustaqil Ish 3 (Yosh chegarasi) -->
+            <div class="slide bg-yellow-50">
+                <div class="bg-white p-8 rounded-3xl shadow-lg border-2 border-yellow-400 max-w-3xl w-full">
+                    <div class="flex items-center justify-center w-16 h-16 bg-yellow-100 rounded-full mb-4 mx-auto text-yellow-600 text-2xl">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-pdp-dark mb-6">Mustaqil ish 3</h2>
+                    <p class="text-gray-600 mb-4">Do'konda mahsulotlarga yosh cheklovi bor.</p>
+                    <ul class="text-left space-y-4 text-lg text-gray-700 list-disc pl-6 bg-yellow-50 p-6 rounded-xl">
+                        <li>Input orqali yoshni kiriting.</li>
+                        <li>Agar yosh <b>18 dan kichik</b> bo'lsa: <span class="text-red-500 font-bold">"Mumkin emas"</span></li>
+                        <li>Aks holda (18 dan katta): <span class="text-green-500 font-bold">"Marhamat"</span></li>
+                        <li>Dastur tuzing.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 17. Asosiy Uyga Vazifa (From Text) -->
+            <div class="slide bg-blue-50">
+                <div class="bg-white p-8 rounded-3xl shadow-lg border-2 border-blue-400 max-w-4xl w-full h-[600px] overflow-y-auto">
+                    <div class="flex items-center gap-3 mb-6 sticky top-0 bg-white pb-4 border-b">
+                        <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i class="fas fa-laptop-house text-2xl"></i></div>
+                        <h2 class="text-3xl font-bold text-pdp-dark">Uyga Vazifa (Asosiy)</h2>
+                    </div>
+
+                    <div class="space-y-6 text-left">
+                        <!-- Task 1 -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <h4 class="font-bold text-blue-600 mb-2">1. Kattasini topish</h4>
+                            <p class="text-gray-700">Foydalanuvchidan <b>ikkita son</b> kirishini so`rang va qaysi biri katta ekanligini taqqoslab bering.</p>
+                        </div>
+
+                        <!-- Task 2 -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <h4 class="font-bold text-blue-600 mb-2">2. Musbat yoki Manfiy</h4>
+                            <p class="text-gray-700"><code>number</code> o’zgaruvchisiga son kiriting va uni <b>manfiy</b> yoki <b>musbat</b> ekanligini aniqlang.</p>
+                        </div>
+
+                        <!-- Task 3 -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <h4 class="font-bold text-blue-600 mb-2">3. Juft yoki Toq</h4>
+                            <p class="text-gray-700"><code>number</code> o’zgaruvchisiga son kiriting va uni <b>juft</b> yoki <b>toq</b> ekanligini aniqlang.</p>
+                        </div>
+
+                        <!-- Task 4 -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <h4 class="font-bold text-blue-600 mb-2">4. Ism uzunligi (len)</h4>
+                            <p class="text-gray-700">Foydalanuvchi ismini so`rang va <code>if-else</code> yordamida ismdagi xarflar sonini sanang.</p>
+                            <ul class="list-disc pl-5 mt-2 text-sm text-gray-600">
+                                <li>Agar 6 tagacha bo`lsa: <b>«qisqa ism»</b></li>
+                                <li>6 tadan ko`p bo`lsa: <b>«uzun ism»</b></li>
+                            </ul>
+                        </div>
+
+                        <!-- Task 5 -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <h4 class="font-bold text-blue-600 mb-2">5. Kompaniya Bonusi</h4>
+                            <p class="text-gray-700">Ishchilardan necha yil ishlaganini so`rang.</p>
+                            <ul class="list-disc pl-5 mt-2 text-sm text-gray-600">
+                                <li>5 yildan ko`p bo'lsa: <b>"Bonus bor"</b></li>
+                                <li>Aks holda: <b>"Bonus yo'q"</b></li>
+                            </ul>
+                        </div>
+
+                        <!-- Task 6 -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <h4 class="font-bold text-blue-600 mb-2">6. Kvadratmi?</h4>
+                            <p class="text-gray-700">To`rtburchakning <b>bo`yi</b> va <b>enini</b> so`rang.</p>
+                            <p class="text-gray-600 text-sm mt-1">Agar ular teng bo`lsa "Kvadrat" yozuvini chiqaring.</p>
+                        </div>
+
+                        <!-- Task 7 -->
+                        <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200">
+                            <h4 class="font-bold text-yellow-700 mb-2"><i class="fas fa-star"></i> 7. Ichma-ich IF (Qiyinroq)</h4>
+                            <p class="text-gray-700"><code>age</code> va <code>practice</code> degan o’zgaruvchilar bor.</p>
+                            <ul class="list-decimal pl-5 mt-2 text-sm text-gray-600 space-y-1">
+                                <li>Agar <code>age > 16</code> bo’lsa keyingi ichma-ich ifga kirsin. (Aks holda "Yoshingiz yetmadi").</li>
+                                <li>Ichkarida: Agar <code>practice >= 1</code> (1 yildan beri o'qiyotgan) bo'lsa: <b>"Sertifikat berilsin"</b>.</li>
+                                <li>Aksincha (1 yil bo'lmagan): <b>"O’qishni davom eting"</b>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 18. YANGI SLAYD: Qo'shimcha Uyga Vazifa -->
+            <div class="slide bg-indigo-50">
+                <div class="bg-white p-8 rounded-3xl shadow-lg border-2 border-indigo-300 max-w-3xl w-full">
+                    <span class="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-sm font-bold mb-4 inline-block">Qo'shimcha Vazifa</span>
+                    <h2 class="text-3xl font-bold text-pdp-dark mb-6">Mavzuga oid sodda mashqlar</h2>
+                    <div class="space-y-4 text-left">
+                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 flex items-start gap-4">
+                            <div class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-indigo-600 mb-1">Haroratni tekshirish</h4>
+                                <p class="text-sm text-gray-600">Foydalanuvchidan haroratni so'rang. Agar <b>30 dan yuqori</b> bo'lsa "Issiq", aks holda "Yaxshi" deb chiqaring.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 flex items-start gap-4">
+                            <div class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-indigo-600 mb-1">Parol (Oddiy)</h4>
+                                <p class="text-sm text-gray-600">Parol <b>"12345"</b> ga teng bo'lsa "Kirish", aks holda "Xato" deng.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 flex items-start gap-4">
+                            <div class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-indigo-600 mb-1">Yosh (Passport)</h4>
+                                <p class="text-sm text-gray-600">Yosh <b>16 ga teng yoki katta</b> bo'lsa "Passport olishingiz mumkin", aks holda "Hali erta" deng.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 19. Chrome O'rnatish (Homework Part 2) -->
+            <div class="slide bg-white">
+                <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-bold mb-4">Uyga Vazifa (2-qism)</span>
+                <h2 class="text-3xl font-bold text-pdp-dark mb-6">Chrome O'rnatish</h2>
+                <div class="w-full max-w-4xl text-left bg-gray-100 p-8 rounded-2xl">
+                    <p class="mb-4 text-gray-600">Dasturlash uchun eng qulay brauzer bu Chrome.</p>
+                    <ol class="list-decimal pl-6 space-y-6 text-lg text-gray-700">
+                        <li class="pl-2">
+                            <b>Safari</b> yoki <b>Edge</b> brauzeriga kiring.
+                        </li>
+                        <li class="pl-2">
+                            Qidiruvga <span class="bg-white px-2 py-1 rounded font-mono border">download chrome</span> deb yozing.
+                        </li>
+                        <li class="pl-2">
+                            <b>"Скачать Chrome"</b> tugmasini bosing va o'rnating.
+                        </li>
+                    </ol>
+                    <div class="mt-8 text-center">
+                        <a href="https://www.google.com/chrome/" target="_blank" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 transition shadow-lg">
+                            <i class="fas fa-download mr-2"></i> Chrome yuklab olish
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 20. Gmail Ochish 1-qism -->
+            <div class="slide bg-white">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fab fa-google text-4xl text-red-500"></i>
+                    <h2 class="text-3xl font-bold text-pdp-dark">Uyga Vazifa: Gmail Ochish</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl w-full">
+                    <div class="step-card bg-white border border-gray-200 p-6 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <span class="bg-pdp-cyan text-white w-8 h-8 flex items-center justify-center rounded-full font-bold mb-4">1</span>
+                        <h3 class="font-bold mb-2">Qidirish</h3>
+                        <p class="text-sm text-gray-500">Brauzer qidiruv joyiga <b>"Gmail"</b> deb yozing.</p>
+                    </div>
+                    <div class="step-card bg-white border border-gray-200 p-6 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <span class="bg-pdp-cyan text-white w-8 h-8 flex items-center justify-center rounded-full font-bold mb-4">2</span>
+                        <h3 class="font-bold mb-2">Saytga kirish</h3>
+                        <p class="text-sm text-gray-500">Birinchi chiqqan natijaga (mail.google.com) bosing.</p>
+                    </div>
+                    <div class="step-card bg-white border border-gray-200 p-6 rounded-xl shadow-sm transition-all cursor-pointer md:col-span-2">
+                        <span class="bg-pdp-cyan text-white w-8 h-8 flex items-center justify-center rounded-full font-bold mb-4">3</span>
+                        <h3 class="font-bold mb-2">Hisob Yaratish</h3>
+                        <p class="text-sm text-gray-500"><b>"Создать аккаунт"</b> (Create account) tugmasini bosing.</p>
+                        <div class="mt-2 text-blue-600 text-sm font-semibold">"Для личного использования" (Shaxsiy) ni tanlang.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 21. Gmail Ochish 2-qism -->
+            <div class="slide bg-gray-50">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fas fa-user-edit text-4xl text-blue-500"></i>
+                    <h2 class="text-3xl font-bold text-pdp-dark">Ma'lumotlarni Kiritish</h2>
+                </div>
+                <div class="w-full max-w-4xl space-y-4">
+                    <!-- Form Simulation -->
+                    <div class="bg-white p-6 rounded-xl shadow-md text-left">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="text-xs font-bold text-gray-500 uppercase">Ism</label>
+                                <div class="p-2 border rounded bg-gray-50">Sardor</div>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-gray-500 uppercase">Familiya</label>
+                                <div class="p-2 border rounded bg-gray-50">Sobirov</div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="text-xs font-bold text-gray-500 uppercase">Tug'ilgan sana</label>
+                            <div class="flex gap-2">
+                                <span class="p-2 border rounded bg-gray-50 text-sm">01</span>
+                                <span class="p-2 border rounded bg-gray-50 text-sm">Fevral</span>
+                                <span class="p-2 border rounded bg-gray-50 text-sm">2000</span>
+                                <span class="p-2 border rounded bg-gray-50 text-sm">Erkak</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="text-xs font-bold text-gray-500 uppercase">Pochta nomi (Username)</label>
+                            <div class="p-2 border rounded bg-gray-50 font-mono text-sm">sardorsobirov9673@gmail.com</div>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-gray-500 uppercase">Parol</label>
+                            <div class="p-2 border rounded bg-gray-50 font-mono text-sm">********</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 22. Gmail Ochish 3-qism (Skip) -->
+            <div class="slide bg-white">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-6">O'tkazib Yuborish</h2>
+                <p class="text-gray-600 mb-8">Ba'zi ma'lumotlarni kiritish shart emas.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full">
+                    <div class="bg-white p-6 rounded-xl shadow border-l-4 border-yellow-400 text-left">
+                        <h3 class="font-bold text-lg mb-2">Qo'shimcha Pochta</h3>
+                        <p class="text-sm text-gray-500 mb-4">"Резервный адрес" so'ralsa...</p>
+                        <button class="bg-white border border-gray-300 px-4 py-1 rounded text-blue-600 text-sm font-bold">Пропустить</button>
+                        <span class="text-xs text-gray-400 ml-2">(Tashlab ketish)</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border-l-4 border-yellow-400 text-left">
+                        <h3 class="font-bold text-lg mb-2">Telefon Raqam</h3>
+                        <p class="text-sm text-gray-500 mb-4">"Номер телефона" so'ralsa...</p>
+                        <button class="bg-white border border-gray-300 px-4 py-1 rounded text-blue-600 text-sm font-bold">Пропустить</button>
+                        <span class="text-xs text-gray-400 ml-2">(Tashlab ketish)</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-green-50 text-green-700 px-8 py-4 rounded-xl font-bold animate-pulse">
+                    Tabriklamiz! Siz Gmail ochdingiz! 🎉
+                </div>
+            </div>
+
+            <!-- 23. Yakun -->
+            <div class="slide bg-white">
+                <div class="flex flex-col items-center">
+                    <div class="w-32 h-32 bg-pdp-cyan rounded-full flex items-center justify-center mb-6 shadow-lg shadow-cyan-200">
+                        <i class="fas fa-check text-5xl text-white"></i>
+                    </div>
+                    <h2 class="text-5xl font-extrabold text-pdp-dark mb-4">7-dars tugadi!</h2>
+                    <p class="text-xl text-gray-500 mb-8">Uyga vazifalarni bajarishni unutmang!</p>
+                    <button onclick="goToStart()" class="bg-pdp-dark text-white px-8 py-3 rounded-full font-bold hover:bg-gray-800 transition shadow-lg">
+                        Boshiga qaytish
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        let currentSlide = 0;
+        const slidesWrapper = document.getElementById('slidesWrapper');
+        const totalSlides = 23;
+        const counterElement = document.getElementById('slide-counter');
+
+        function updateSlide() {
+            slidesWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            counterElement.innerText = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToStart() {
+            currentSlide = 0;
+            updateSlide();
+        }
+
+        // Copy Code Function
+        function copyCode(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.innerText;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const tooltip = document.getElementById('tooltip-' + elementId);
+            if(tooltip) {
+                const originalText = tooltip.innerText;
+                tooltip.innerText = "Nusxalandi!";
+                tooltip.style.opacity = "1";
+                tooltip.style.visibility = "visible";
+
+                setTimeout(() => {
+                    tooltip.innerText = originalText;
+                    tooltip.style.opacity = "0";
+                    tooltip.style.visibility = "hidden";
+                }, 2000);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
